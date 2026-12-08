@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Bom dia, como está?",
+    "phon": "Μπον ντία, κόμου στά;",
+    "el": "Καλημέρα, πώς είστε;",
+    "note": "Στην Πορτογαλία το 'está' προφέρεται κοφτά ('στά'), καθώς το άτονο 'e' σχεδόν παραλείπεται."
+  },
+  {
+    "id": 2,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Boa tarde, tudo bem?",
+    "phon": "Μπόα τάρντ, τούντου μπέιν;",
+    "el": "Καλό απόγευμα, όλα καλά;",
+    "note": "Το 'Boa tarde' χρησιμοποιείται από το μεσημέρι μέχρι τη δύση του ηλίου."
+  },
+  {
+    "id": 3,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Boa noite, até amanhã.",
+    "phon": "Μπόα νόιτ, ατέ αμανιάν.",
+    "el": "Καλησπέρα / Καληνύχτα, τα λέμε αύριο.",
+    "note": "Το 'nh' στο 'amanhã' προφέρεται παχύ 'νι' με ρινικό τελείωμα."
+  },
+  {
+    "id": 4,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Muito obrigado pela sua ajuda.",
+    "phon": "Μούντου ομπριγκάντου πέλα σούα αζούντα.",
+    "el": "Ευχαριστώ πολύ για τη βοήθειά σας.",
+    "note": "Αν είσαι γυναίκα, πες 'obrigada'. Το τελικό 'o' προφέρεται 'ου' στα pt-PT."
+  },
+  {
+    "id": 5,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "De nada, ora essa!",
+    "phon": "Ντ νάντα, όρα έσα!",
+    "el": "Παρακαλώ, δεν κάνει τίποτα!",
+    "note": "Το 'Ora essa!' είναι πολύ αυθεντική πορτογαλική απάντηση σε ευχαριστία."
+  },
+  {
+    "id": 6,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Com licença, pode ajudar-me?",
+    "phon": "Κον λισένσα, πόντ αζουντάρ-μ;",
+    "el": "Με συγχωρείτε, μπορείτε να με βοηθήσετε;",
+    "note": "Στα Ευρωπαϊκά Πορτογαλικά η αντωνυμία μπαίνει μετά το ρήμα με παύλα ('ajudar-me')."
+  },
+  {
+    "id": 7,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Desculpe o incómodo.",
+    "phon": "Ντσκούλπ ου ινκόμουντου.",
+    "el": "Συγγνώμη για την ενόχληση.",
+    "note": "Χρησιμοποιείται όταν διακόπτεις κάποιον ευγενικά."
+  },
+  {
+    "id": 8,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Como se chama?",
+    "phon": "Κόμου σ σάμα;",
+    "el": "Πώς ονομάζεστε;",
+    "note": "Το 'ch' στα πορτογαλικά προφέρεται πάντα παχύ 'σ' (sh)."
+  },
+  {
+    "id": 9,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "A2",
+    "target": "Prazer em conhecê-lo.",
+    "phon": "Πραζέρ εϊν κουνιεσέ-λου.",
+    "el": "Χάρηκα που σας γνώρισα.",
+    "note": "Όταν το ρήμα τελειώνει σε -r και ακολουθεί το 'o', γίνεται '-lo'."
+  },
+  {
+    "id": 10,
+    "lang": "PORTUGUESE_PT",
+    "category": "GREETINGS",
+    "level": "B1",
+    "target": "Tenha um excelente fim de semana!",
+    "phon": "Τένια ουν ισελέντ φιν ντ σεμάνα!",
+    "el": "Να έχετε ένα υπέροχο Σαββατοκύριακο!",
+    "note": "Συνηθισμένη ευχή κάθε Παρασκευή στην Πορτογαλία."
+  },
+  {
+    "id": 11,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "A1",
+    "target": "Queria uma bica e um pastel de nata, por favor.",
+    "phon": "Κερία ούμα μπίκα ι ουν παστέλ ντ νάτα, πουρ φαβόρ.",
+    "el": "Θα ήθελα έναν εσπρέσο και ένα παστέλ ντε νάτα, παρακαλώ.",
+    "note": "Στη Λισαβόνα τον εσπρέσο τον ζητάς 'uma bica', ενώ στο Πόρτο 'um cimbalino'."
+  },
+  {
+    "id": 12,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "A1",
+    "target": "Onde fica a casa de banho?",
+    "phon": "Όντ φίκα α κάζα ντ μπάνιου;",
+    "el": "Πού βρίσκεται η τουαλέτα;",
+    "note": "Στην Πορτογαλία λέμε 'casa de banho' (όχι 'banheiro')."
+  },
+  {
+    "id": 13,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "A1",
+    "target": "A conta, se faz favor.",
+    "phon": "Α κόντα, σ φας φαβόρ.",
+    "el": "Τον λογαριασμό, παρακαλώ.",
+    "note": "Το 'se faz favor' είναι η πιο κλασική ευγενική έκφραση στην Πορτογαλία."
+  },
+  {
+    "id": 14,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "A1",
+    "target": "Queria um galão e uma torrada.",
+    "phon": "Κερία ουν γκαλάουν ι ούμα τουράντα.",
+    "el": "Θα ήθελα έναν καφέ galão (με γάλα) και φρυγανισμένο ψωμί.",
+    "note": "Κλασικό πορτογαλικό πρωινό σε ψηλό ποτήρι."
+  },
+  {
+    "id": 15,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "A2",
+    "target": "Queria uma garrafa de água sem gás.",
+    "phon": "Κερία ούμα γκαράφα ντ άγκουα σέιν γκας.",
+    "el": "Θα ήθελα ένα μπουκάλι νερό χωρίς ανθρακικό.",
+    "note": "Με ανθρακικό είναι 'água com gás'."
+  },
+  {
+    "id": 16,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "A2",
+    "target": "Qual é o prato do dia?",
+    "phon": "Κουάλ ε ου πράτου ντου ντία;",
+    "el": "Ποιο είναι το πιάτο ημέρας;",
+    "note": "Στα παραδοσιακά 'tascas' το prato do dia είναι φρέσκο και οικονομικό."
+  },
+  {
+    "id": 17,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "A2",
+    "target": "Pode trazer-me a ementa, por favor?",
+    "phon": "Πόντ τραζέρ-μ α ιμέντα, πουρ φαβόρ;",
+    "el": "Μπορείτε να μου φέρετε τον κατάλογο, παρακαλώ;",
+    "note": "Στην Πορτογαλία το μενού λέγεται 'ementa'."
+  },
+  {
+    "id": 18,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "A2",
+    "target": "Queria bacalhau à Brás e um copo de vinho verde.",
+    "phon": "Κερία μπακαλιάου α Μπρας ι ουν κόπου ντ βίνιου βέρντ.",
+    "el": "Θα ήθελα μπακαλιάρο α Μπρας και ένα ποτήρι Vinho Verde.",
+    "note": "Εμβληματικό πορτογαλικό πιάτο και κρασί."
+  },
+  {
+    "id": 19,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "A2",
+    "target": "Uma imperial bem fresca, por favor.",
+    "phon": "Ούμα ινπεριάλ μπέιν φρέσκα, πουρ φαβόρ.",
+    "el": "Μια βαρελίσια μπίρα πολύ παγωμένη, παρακαλώ.",
+    "note": "Στη Λισαβόνα 'imperial', στο Πόρτο 'fino'."
+  },
+  {
+    "id": 20,
+    "lang": "PORTUGUESE_PT",
+    "category": "CAFE_FOOD",
+    "level": "B1",
+    "target": "Estava tudo delicioso, os meus parabéns ao cozinheiro.",
+    "phon": "Στάβα τούντου ντελισιόζου, ους μέους παραμπέινς άου κουζινιέιρου.",
+    "el": "Ήταν όλα πεντανόστιμα, συγχαρητήρια στον μάγειρα.",
+    "note": "Ευγενική φράση που εκτιμούν ιδιαίτερα στα πορτογαλικά εστιατόρια."
+  },
+  {
+    "id": 21,
+    "lang": "PORTUGUESE_PT",
+    "category": "TRAVEL",
+    "level": "A1",
+    "target": "A que horas parte o próximo comboio para Lisboa?",
+    "phon": "Α κ όρας πάρτ ου πρόσιμου κονμπόιου πάρα Λιζμπόα;",
+    "el": "Τι ώρα φεύγει το επόμενο τρένο για τη Λισαβόνα;",
+    "note": "Το τρένο στην Πορτογαλία λέγεται 'comboio'."
+  },
+  {
+    "id": 22,
+    "lang": "PORTUGUESE_PT",
+    "category": "TRAVEL",
+    "level": "A1",
+    "target": "Vire à esquerda depois da rotunda.",
+    "phon": "Βίρ α ισκέρντα ντεπόις ντα ροτούντα.",
+    "el": "Στρίψτε αριστερά μετά τον κυκλικό κόμβο.",
+    "note": "Το 's' πριν από σύμφωνο προφέρεται παχύ 'sh'."
+  },
+  {
+    "id": 23,
+    "lang": "PORTUGUESE_PT",
+    "category": "TRAVEL",
+    "level": "A1",
+    "target": "Queria um bilhete de ida e volta para o Porto.",
+    "phon": "Κερία ουν μπιλιέτ ντ ίντα ι βόλτα πάρα ου Πόρτου.",
+    "el": "Θα ήθελα ένα εισιτήριο με επιστροφή για το Πόρτο.",
+    "note": "Το Πόρτο παίρνει πάντα οριστικό άρθρο ('o Porto')."
+  },
+  {
+    "id": 24,
+    "lang": "PORTUGUESE_PT",
+    "category": "TRAVEL",
+    "level": "A2",
+    "target": "Onde posso comprar o cartão Navegante?",
+    "phon": "Όντ πόσου κονπράρ ου καρτάουν Ναβεγκάντ;",
+    "el": "Πού μπορώ να αγοράσω την κάρτα μετακινήσεων Navegante;",
+    "note": "Η κάρτα μετακινήσεων της Λισαβόνας."
+  },
+  {
+    "id": 25,
+    "lang": "PORTUGUESE_PT",
+    "category": "TRAVEL",
+    "level": "A2",
+    "target": "Este autocarro vai para o centro da cidade?",
+    "phon": "Εστ αουτοκάρου βάι πάρα ου σέντρου ντα σιντάντ;",
+    "el": "Αυτό το λεωφορείο πάει στο κέντρο της πόλης;",
+    "note": "Στην Πορτογαλία το λεωφορείο είναι 'autocarro'."
+  },
+  {
+    "id": 26,
+    "lang": "PORTUGUESE_PT",
+    "category": "TRAVEL",
+    "level": "A2",
+    "target": "Qual é a paragem mais próxima do museu?",
+    "phon": "Κουάλ ε α παραζέν μάις πρόσιμα ντου μουζέου;",
+    "el": "Ποια είναι η πιο κοντινή στάση στο μουσείο;",
+    "note": "Η στάση λέγεται 'paragem' στην Πορτογαλία."
+  },
+  {
+    "id": 27,
+    "lang": "PORTUGUESE_PT",
+    "category": "TRAVEL",
+    "level": "B1",
+    "target": "Perdi o meu voo, preciso de remarcar o bilhete.",
+    "phon": "Περντί ου μέου βόου, πρεσίζου ντ ρεμαρκάρ ου μπιλιέτ.",
+    "el": "Έχασα την πτήση μου, πρέπει να αλλάξω το εισιτήριο.",
+    "note": "Το 'lh' στο 'bilhete' προφέρεται παχύ 'λι'."
+  },
+  {
+    "id": 28,
+    "lang": "PORTUGUESE_PT",
+    "category": "TRAVEL",
+    "level": "B1",
+    "target": "Pode chamar-me um táxi para o aeroporto?",
+    "phon": "Πόντ σαμάρ-μ ουν τάξι πάρα ου αεροπόρτου;",
+    "el": "Μπορείτε να μου καλέσετε ένα ταξί για το αεροδρόμιο;",
+    "note": "Πρόσεξε το ενωτικό '-me' στο 'chamar-me'."
+  },
+  {
+    "id": 29,
+    "lang": "PORTUGUESE_PT",
+    "category": "DAILY_LIFE",
+    "level": "A1",
+    "target": "Estou a aprender português de Portugal.",
+    "phon": "Στόου α απρεντέρ πουρτουγκές ντ Πουρτουγκάλ.",
+    "el": "Μαθαίνω πορτογαλικά της Πορτογαλίας.",
+    "note": "Ο ενεστώτας διαρκείας σχηματίζεται με 'estar a + απαρέμφατο'."
+  },
+  {
+    "id": 30,
+    "lang": "PORTUGUESE_PT",
+    "category": "DAILY_LIFE",
+    "level": "A1",
+    "target": "Pode falar mais devagar, por favor?",
+    "phon": "Πόντ φαλάρ μάις ντεβαγκάρ, πουρ φαβόρ;",
+    "el": "Μπορείτε να μιλάτε πιο αργά, παρακαλώ;",
+    "note": "Απαραίτητη φράση γιατί οι Πορτογάλοι μιλούν γρήγορα."
+  },
+  {
+    "id": 31,
+    "lang": "PORTUGUESE_PT",
+    "category": "DAILY_LIFE",
+    "level": "A2",
+    "target": "O meu telemóvel ficou sem bateria.",
+    "phon": "Ου μέου τελεμόβελ φικόου σέιν μπατερία.",
+    "el": "Το κινητό μου έμεινε από μπαταρία.",
+    "note": "Στην Πορτογαλία το κινητό λέγεται 'telemóvel'."
+  },
+  {
+    "id": 32,
+    "lang": "PORTUGUESE_PT",
+    "category": "DAILY_LIFE",
+    "level": "A2",
+    "target": "Qual é a palavra-passe do Wi-Fi?",
+    "phon": "Κουάλ ε α παλάβρα-πάσ ντου Ουάι-Φάι;",
+    "el": "Ποιος είναι ο κωδικός του Wi-Fi;",
+    "note": "Στην Πορτογαλία το password λέγεται 'palavra-passe'."
+  },
+  {
+    "id": 33,
+    "lang": "PORTUGUESE_PT",
+    "category": "DAILY_LIFE",
+    "level": "B1",
+    "target": "Tenho muitas saudades do mar e do sol.",
+    "phon": "Τένιου μούντας σαουντάντς ντου μαρ ι ντου σολ.",
+    "el": "Μου λείπουν πολύ η θάλασσα και ο ήλιος.",
+    "note": "Η 'saudade' είναι κεντρική έννοια στον πορτογαλικό πολιτισμό."
+  },
+  {
+    "id": 34,
+    "lang": "PORTUGUESE_PT",
+    "category": "HEALTH_SHOPPING",
+    "level": "A1",
+    "target": "Quanto custa isto?",
+    "phon": "Κουάντου κούστα ίστου;",
+    "el": "Πόσο κοστίζει αυτό;",
+    "note": "Βασική ερώτηση για κάθε αγορά."
+  },
+  {
+    "id": 35,
+    "lang": "PORTUGUESE_PT",
+    "category": "HEALTH_SHOPPING",
+    "level": "A2",
+    "target": "Aceitam pagamento por Multibanco?",
+    "phon": "Ασέιταουν παγκαμέντου πουρ Μουλτιμπάνκου;",
+    "el": "Δέχεστε πληρωμή με Multibanco;",
+    "note": "Το Multibanco είναι το εθνικό σύστημα καρτών της Πορτογαλίας."
+  },
+  {
+    "id": 36,
+    "lang": "PORTUGUESE_PT",
+    "category": "HEALTH_SHOPPING",
+    "level": "A2",
+    "target": "Preciso de ir a uma farmácia de serviço.",
+    "phon": "Πρεσίζου ντ ιρ α ούμα φαρμάσια ντ σερβίσου.",
+    "el": "Χρειάζεται να πάω σε εφημερεύον φαρμακείο.",
+    "note": "Το εφημερεύον φαρμακείο λέγεται 'farmácia de serviço'."
+  },
+  {
+    "id": 37,
+    "lang": "PORTUGUESE_PT",
+    "category": "HEALTH_SHOPPING",
+    "level": "B1",
+    "target": "Queria fatura com número de contribuinte, por favor.",
+    "phon": "Κερία φατούρα κον νούμερου ντ κοντριμπουίντ, πουρ φαβόρ.",
+    "el": "Θα ήθελα απόδειξη με ΑΦΜ, παρακαλώ.",
+    "note": "Στην Πορτογαλία σε ρωτούν σχεδόν παντού 'Quer contribuinte?'."
+  },
+  {
+    "id": 38,
+    "lang": "PORTUGUESE_PT",
+    "category": "WORK_SOCIAL",
+    "level": "A2",
+    "target": "Podemos marcar uma reunião para quinta-feira?",
+    "phon": "Πουντέμους μαρκάρ ούμα ρεουνιάουν πάρα κίντα-φέιρα;",
+    "el": "Μπορούμε να κανονίσουμε μια συνάντηση για την Πέμπτη;",
+    "note": "Οι μέρες αριθμούνται από segunda (Δευτέρα) έως sexta (Παρασκευή)."
+  },
+  {
+    "id": 39,
+    "lang": "PORTUGUESE_PT",
+    "category": "WORK_SOCIAL",
+    "level": "B1",
+    "target": "Envio-lhe o relatório por correio eletrónico ainda hoje.",
+    "phon": "Ενβίου-λι ου ρελατόριου πουρ κουρέιου ελετρόνικου αΐντα όζ.",
+    "el": "Σας στέλνω την αναφορά με email ακόμη και σήμερα.",
+    "note": "Το '-lhe' χρησιμοποιείται για ευγενικό πληθυντικό (εσάς/σας)."
+  },
+  {
+    "id": 40,
+    "lang": "PORTUGUESE_PT",
+    "category": "WORK_SOCIAL",
+    "level": "B1",
+    "target": "Muito obrigado pela sua disponibilidade e tempo.",
+    "phon": "Μούντου ομπριγκάντου πέλα σούα ντισπονιμπιλιντάντ ι τένπου.",
+    "el": "Ευχαριστώ πολύ για τη διαθεσιμότητα και τον χρόνο σας.",
+    "note": "Επαγγελματικό κλείσιμο συζήτησης."
+  },
+  {
+    "id": 101,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Bonjour, comment allez-vous ?",
+    "phon": "Μπονζούρ, κομάντ αλέ-βου;",
+    "el": "Καλημέρα, πώς είστε;",
+    "note": "Πάντα ξεκινάμε με 'Bonjour' πριν ζητήσουμε οτιδήποτε στη Γαλλία. Πρόσεξε τη σύνδεση (liaison) 'comment_allez'."
+  },
+  {
+    "id": 102,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Bonsoir, passez une excellente soirée.",
+    "phon": "Μπονσουάρ, πασέ ιν εξελάντ σουαρέ.",
+    "el": "Καλησπέρα, να έχετε ένα υπέροχο βράδυ.",
+    "note": "Το 'Bonsoir' χρησιμοποιείται από τις 18:00 και μετά."
+  },
+  {
+    "id": 103,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Merci beaucoup pour votre aide.",
+    "phon": "Μερσί μποκού πουρ βοτρ εντ.",
+    "el": "Ευχαριστώ πολύ για τη βοήθειά σας.",
+    "note": "Το 'eau' στο 'beaucoup' προφέρεται 'ο' και το τελικό 'p' είναι άφωνο."
+  },
+  {
+    "id": 104,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Je vous en prie, avec plaisir.",
+    "phon": "Ζε βουζ αν πρι, αβέκ πλεζίρ.",
+    "el": "Παρακαλώ, με ευχαρίστηση.",
+    "note": "Ευγενική απάντηση στο 'Merci' (πιο επίσημη από το 'De rien')."
+  },
+  {
+    "id": 105,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Excusez-moi, pouvez-vous m'aider ?",
+    "phon": "Εξκιουζέ-μουά, πουβέ-βου μεντέ;",
+    "el": "Με συγχωρείτε, μπορείτε να με βοηθήσετε;",
+    "note": "Το 'oi' στο 'moi' προφέρεται πάντα 'ουά'."
+  },
+  {
+    "id": 106,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Comment vous appelez-vous ?",
+    "phon": "Κομάν βουζ απελέ-βου;",
+    "el": "Πώς ονομάζεστε;",
+    "note": "Το 's' του 'vous' πριν από φωνήεν προφέρεται 'ζ' (liaison)."
+  },
+  {
+    "id": 107,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "A1",
+    "target": "Enchanté de faire votre connaissance.",
+    "phon": "Ανσαντέ ντε φερ βοτρ κονεσάνς.",
+    "el": "Χάρηκα πολύ που σας γνώρισα.",
+    "note": "Το 'en' και 'an' είναι ρινικά φωνήεντα — μην προφέρεις σκληρό 'ν'."
+  },
+  {
+    "id": 108,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "A2",
+    "target": "Je suis désolé pour le retard.",
+    "phon": "Ζε σουί ντεζολέ πουρ λε ρετάρ.",
+    "el": "Συγγνώμη για την καθυστέρηση.",
+    "note": "Το τελικό 'd' στο 'retard' δεν προφέρεται."
+  },
+  {
+    "id": 109,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "A2",
+    "target": "Passez une très bonne journée !",
+    "phon": "Πασέ ιν τρε μπον ζουρνέ!",
+    "el": "Να έχετε μια πολύ όμορφη μέρα!",
+    "note": "Η πιο συνηθισμένη ευχή όταν φεύγεις από κατάστημα στη Γαλλία."
+  },
+  {
+    "id": 110,
+    "lang": "FRENCH_FR",
+    "category": "GREETINGS",
+    "level": "B1",
+    "target": "Cela fait longtemps ! Quoi de neuf ?",
+    "phon": "Σελά φε λοντάν! Κουά ντε νεφ;",
+    "el": "Πόσος καιρός! Τι νέα;",
+    "note": "Στο 'longtemps' το 'g', το 'p' και το 's' είναι όλα άφωνα."
+  },
+  {
+    "id": 111,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "A1",
+    "target": "Je voudrais un café allongé et un croissant, s'il vous plaît.",
+    "phon": "Ζε βουντρέ εν καφέ αλονζέ ε εν κρουασάν, σιλ βου πλε.",
+    "el": "Θα ήθελα έναν lungo καφέ και ένα κρουασάν, παρακαλώ.",
+    "note": "Το 'Je voudrais' είναι ο πιο ευγενικός τρόπος παραγγελίας στη Γαλλία."
+  },
+  {
+    "id": 112,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "A1",
+    "target": "Où sont les toilettes, s'il vous plaît ?",
+    "phon": "Ου σον λε τουαλέτ, σιλ βου πλε;",
+    "el": "Πού είναι η τουαλέτα, παρακαλώ;",
+    "note": "Το τελικό 't' στο 'sont' και το 's' στο 'toilettes' είναι άφωνα."
+  },
+  {
+    "id": 113,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "A1",
+    "target": "L'addition, s'il vous plaît.",
+    "phon": "Λαντισιόν, σιλ βου πλε.",
+    "el": "Τον λογαριασμό, παρακαλώ.",
+    "note": "Η κατάληξη '-tion' προφέρεται πάντα 'σιόν'."
+  },
+  {
+    "id": 114,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "A1",
+    "target": "Une carafe d'eau, s'il vous plaît.",
+    "phon": "Ιν καράφ ντο, σιλ βου πλε.",
+    "el": "Μια καράφα νερό (βρύσης), παρακαλώ.",
+    "note": "Στη Γαλλία η 'carafe d'eau' προσφέρεται πάντα δωρεάν στα εστιατόρια."
+  },
+  {
+    "id": 115,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "A2",
+    "target": "Quel est le plat du jour ?",
+    "phon": "Κελ ε λε πλα ντι ζουρ;",
+    "el": "Ποιο είναι το πιάτο ημέρας;",
+    "note": "Το 'u' στο 'du' προφέρεται στρογγυλεμένο (χείλη σε 'ου', γλώσσα σε 'ι')."
+  },
+  {
+    "id": 116,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "A2",
+    "target": "Je vais prendre un verre de vin rouge.",
+    "phon": "Ζε βε πραντρ εν βερ ντε βεν ρουζ.",
+    "el": "Θα πάρω ένα ποτήρι κόκκινο κρασί.",
+    "note": "Για παραγγελία φαγητού/ποτού χρησιμοποιούμε συχνά 'Je vais prendre...'."
+  },
+  {
+    "id": 117,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "A2",
+    "target": "Est-ce que vous avez des plats végétariens ?",
+    "phon": "Ες κ βουζ αβέ ντε πλα βεζεταριέν;",
+    "el": "Έχετε χορτοφαγικά πιάτα;",
+    "note": "Το 'Est-ce que' είναι ο πιο εύκολος τρόπος να φτιάξεις ερώτηση στα γαλλικά."
+  },
+  {
+    "id": 118,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "A2",
+    "target": "Une baguette bien cuite, s'il vous plaît.",
+    "phon": "Ιν μπαγκέτ μπιέν κουίτ, σιλ βου πλε.",
+    "el": "Μια καλοψημένη μπαγκέτα, παρακαλώ.",
+    "note": "Κλασική φράση στον γαλλικό φούρνο (boulangerie)."
+  },
+  {
+    "id": 119,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "B1",
+    "target": "C'était absolument délicieux, merci beaucoup !",
+    "phon": "Σετέ αψολιμάν ντελισιέ, μερσί μποκού!",
+    "el": "Ήταν απολύτως υπέροχο, ευχαριστώ πολύ!",
+    "note": "Το 'eux' στο 'délicieux' προφέρεται κλειστό 'ε' (στρογγυλεμένο)."
+  },
+  {
+    "id": 120,
+    "lang": "FRENCH_FR",
+    "category": "CAFE_FOOD",
+    "level": "B1",
+    "target": "Pouvons-nous avoir une table en terrasse ?",
+    "phon": "Πουβόν-νου αβουάρ ιν ταμπλ αν τεράς;",
+    "el": "Μπορούμε να έχουμε ένα τραπέζι έξω;",
+    "note": "Στα γαλλικά μπιστρό το 'en terrasse' είναι ιδιαίτερα δημοφιλές."
+  },
+  {
+    "id": 121,
+    "lang": "FRENCH_FR",
+    "category": "TRAVEL",
+    "level": "A1",
+    "target": "À quelle heure part le prochain train pour Lyon ?",
+    "phon": "Α κελ ερ παρ λε προσέν τρεν πουρ Λυόν;",
+    "el": "Τι ώρα φεύγει το επόμενο τρένο για τη Λυών;",
+    "note": "Το αρχικό 'h' στο 'heure' είναι άφωνο."
+  },
+  {
+    "id": 122,
+    "lang": "FRENCH_FR",
+    "category": "TRAVEL",
+    "level": "A1",
+    "target": "Tournez à gauche après le rond-point.",
+    "phon": "Τουρνέ α γκος απρέ λε ρον-πουάν.",
+    "el": "Στρίψτε αριστερά μετά τον κυκλικό κόμβο.",
+    "note": "Το 'au' στο 'gauche' προφέρεται 'ο' και το 'ch' παχύ 'σ'."
+  },
+  {
+    "id": 123,
+    "lang": "FRENCH_FR",
+    "category": "TRAVEL",
+    "level": "A1",
+    "target": "Je voudrais un billet aller-retour pour Paris.",
+    "phon": "Ζε βουντρέ εν μπιγιέ αλέ-ρετούρ πουρ Παρί.",
+    "el": "Θα ήθελα ένα εισιτήριο με επιστροφή για το Παρίσι.",
+    "note": "Το 'ill' στο 'billet' προφέρεται 'γι'."
+  },
+  {
+    "id": 124,
+    "lang": "FRENCH_FR",
+    "category": "TRAVEL",
+    "level": "A2",
+    "target": "Où se trouve la station de métro la plus proche ?",
+    "phon": "Ου σε τρουβ λα στασιόν ντε μετρό λα πλι προς;",
+    "el": "Πού βρίσκεται ο πιο κοντινός σταθμός μετρό;",
+    "note": "Χρήσιμη φράση σε Παρίσι, Λυών και Μασσαλία."
+  },
+  {
+    "id": 125,
+    "lang": "FRENCH_FR",
+    "category": "TRAVEL",
+    "level": "A2",
+    "target": "Ce bus va-t-il vers le centre-ville ?",
+    "phon": "Σε μπις βα-τ-ιλ βερ λε σαντρ-βιλ;",
+    "el": "Αυτό το λεωφορείο πάει προς το κέντρο της πόλης;",
+    "note": "Στη λέξη 'bus' το τελικό 's' προφέρεται κανονικά ('μπις')."
+  },
+  {
+    "id": 126,
+    "lang": "FRENCH_FR",
+    "category": "TRAVEL",
+    "level": "A2",
+    "target": "J'ai une réservation au nom de Panagiotis.",
+    "phon": "Ζε ιν ρεζερβασιόν ο νον ντε Παναγιώτης.",
+    "el": "Έχω μια κράτηση στο όνομα Παναγιώτης.",
+    "note": "Για check-in σε ξενοδοχείο ή εστιατόριο."
+  },
+  {
+    "id": 127,
+    "lang": "FRENCH_FR",
+    "category": "TRAVEL",
+    "level": "B1",
+    "target": "J'ai raté mon vol, je dois changer mon billet.",
+    "phon": "Ζε ρατέ μον βολ, ζε ντουά σανζέ μον μπιγιέ.",
+    "el": "Έχασα την πτήση μου, πρέπει να αλλάξω το εισιτήριό μου.",
+    "note": "Το 'rater' σημαίνει χάνω (πτήση, τρένο, ευκαιρία)."
+  },
+  {
+    "id": 128,
+    "lang": "FRENCH_FR",
+    "category": "TRAVEL",
+    "level": "B1",
+    "target": "Pouvez-vous m'appeler un taxi pour l'aéroport ?",
+    "phon": "Πουβέ-βου μαπελέ εν ταξί πουρ λαεροπόρ;",
+    "el": "Μπορείτε να μου καλέσετε ένα ταξί για το αεροδρόμιο;",
+    "note": "Το τελικό 't' στο 'aéroport' είναι άφωνο."
+  },
+  {
+    "id": 129,
+    "lang": "FRENCH_FR",
+    "category": "DAILY_LIFE",
+    "level": "A1",
+    "target": "J'apprends le français depuis quelques mois.",
+    "phon": "Ζαπράν λε φρανσέ ντεπουί κελκ μουά.",
+    "el": "Μαθαίνω γαλλικά εδώ και μερικούς μήνες.",
+    "note": "Το 'ç' (cédille) προφέρεται πάντα 'σ' ('φρανσέ')."
+  },
+  {
+    "id": 130,
+    "lang": "FRENCH_FR",
+    "category": "DAILY_LIFE",
+    "level": "A1",
+    "target": "Pouvez-vous parler plus lentement, s'il vous plaît ?",
+    "phon": "Πουβέ-βου παρλέ πλι λαντμάν, σιλ βου πλε;",
+    "el": "Μπορείτε να μιλάτε πιο αργά, παρακαλώ;",
+    "note": "Πολύ χρήσιμη φράση σε καθημερινές συζητήσεις."
+  },
+  {
+    "id": 131,
+    "lang": "FRENCH_FR",
+    "category": "DAILY_LIFE",
+    "level": "A2",
+    "target": "Mon téléphone n'a plus de batterie.",
+    "phon": "Μον τελεφόν να πλι ντε μπατερί.",
+    "el": "Το κινητό μου έμεινε από μπαταρία.",
+    "note": "Το 'ne ... plus' σημαίνει 'δεν ... πια'."
+  },
+  {
+    "id": 132,
+    "lang": "FRENCH_FR",
+    "category": "DAILY_LIFE",
+    "level": "A2",
+    "target": "Quel est le mot de passe du Wi-Fi ?",
+    "phon": "Κελ ε λε μο ντε πας ντι Ουάι-Φάι;",
+    "el": "Ποιος είναι ο κωδικός του Wi-Fi;",
+    "note": "Το password στα γαλλικά είναι 'mot de passe'."
+  },
+  {
+    "id": 133,
+    "lang": "FRENCH_FR",
+    "category": "DAILY_LIFE",
+    "level": "B1",
+    "target": "Pourriez-vous répéter ce que vous venez de dire ?",
+    "phon": "Πουριέ-βου ρεπετέ σε κ βου βενέ ντε ντιρ;",
+    "el": "Θα μπορούσατε να επαναλάβετε ό,τι μόλις είπατε;",
+    "note": "Το 'venir de + απαρέμφατο' εκφράζει κάτι που μόλις έγινε."
+  },
+  {
+    "id": 134,
+    "lang": "FRENCH_FR",
+    "category": "HEALTH_SHOPPING",
+    "level": "A1",
+    "target": "Combien coûte ceci ?",
+    "phon": "Κονμπιέν κουτ σεσί;",
+    "el": "Πόσο κοστίζει αυτό;",
+    "note": "Βασική ερώτηση για αγορές."
+  },
+  {
+    "id": 135,
+    "lang": "FRENCH_FR",
+    "category": "HEALTH_SHOPPING",
+    "level": "A2",
+    "target": "Acceptez-vous le paiement sans contact ?",
+    "phon": "Αξεπτέ-βου λε πεμάν σαν κοντάκτ;",
+    "el": "Δέχεστε ανέπαφη πληρωμή;",
+    "note": "Πολύ συνηθισμένη φράση στα γαλλικά καταστήματα."
+  },
+  {
+    "id": 136,
+    "lang": "FRENCH_FR",
+    "category": "HEALTH_SHOPPING",
+    "level": "A2",
+    "target": "J'ai mal à la tête et un peu de fièvre.",
+    "phon": "Ζε μαλ α λα τετ ε εν πε ντε φιεβρ.",
+    "el": "Έχω πονοκέφαλο και λίγο πυρετό.",
+    "note": "Το 'avoir mal à...' χρησιμοποιείται για κάθε πόνο."
+  },
+  {
+    "id": 137,
+    "lang": "FRENCH_FR",
+    "category": "HEALTH_SHOPPING",
+    "level": "B1",
+    "target": "Je cherche une pharmacie de garde ouverte aujourd'hui.",
+    "phon": "Ζε σερς ιν φαρμασί ντε γκαρντ ουβέρτ οζουρντουί.",
+    "el": "Ψάχνω ένα εφημερεύον φαρμακείο ανοιχτό σήμερα.",
+    "note": "Το εφημερεύον φαρμακείο λέγεται 'pharmacie de garde'."
+  },
+  {
+    "id": 138,
+    "lang": "FRENCH_FR",
+    "category": "WORK_SOCIAL",
+    "level": "A2",
+    "target": "Pouvons-nous fixer une réunion jeudi matin ?",
+    "phon": "Πουβόν-νου φιξέ ιν ρεϊνιόν ζεντί ματέν;",
+    "el": "Μπορούμε να ορίσουμε μια συνάντηση την Πέμπτη το πρωί;",
+    "note": "Οι μέρες: lundi, mardi, mercredi, jeudi, vendredi."
+  },
+  {
+    "id": 139,
+    "lang": "FRENCH_FR",
+    "category": "WORK_SOCIAL",
+    "level": "B1",
+    "target": "Je vous envoie le rapport par e-mail dès aujourd'hui.",
+    "phon": "Ζε βουζ ανβουά λε ραπόρ παρ ιμέιλ ντεζ οζουρντουί.",
+    "el": "Σας στέλνω την αναφορά με email από σήμερα.",
+    "note": "Επαγγελματική έκφραση αλληλογραφίας."
+  },
+  {
+    "id": 140,
+    "lang": "FRENCH_FR",
+    "category": "WORK_SOCIAL",
+    "level": "B1",
+    "target": "Merci beaucoup pour votre temps et votre disponibilité.",
+    "phon": "Μερσί μποκού πουρ βοτρ ταν ε βοτρ ντισπονιμπιλιτέ.",
+    "el": "Ευχαριστώ πολύ για τον χρόνο και τη διαθεσιμότητά σας.",
+    "note": "Κομψό επαγγελματικό κλείσιμο."
+  }
+]
