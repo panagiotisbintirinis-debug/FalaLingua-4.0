@@ -133,11 +133,15 @@ class MultiLanguageTtsManager @Inject constructor(
     }
 
     fun speak(text: String, slow: Boolean = false) {
+        speakWithRate(text, if (slow) 0.65f else 0.98f)
+    }
+
+    fun speakWithRate(text: String, speechRate: Float) {
         val engine = tts ?: return
         if (!_isReady.value) return
 
         engine.stop()
-        engine.setSpeechRate(if (slow) 0.62f else 0.98f)
+        engine.setSpeechRate(speechRate.coerceIn(0.55f, 1.35f))
         engine.setPitch(1.0f)
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, UUID.randomUUID().toString())
     }
