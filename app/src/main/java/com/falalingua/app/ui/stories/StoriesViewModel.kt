@@ -4,8 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.falalingua.app.data.session.LanguageSessionManager
 import com.falalingua.app.data.speech.MultiLanguageTtsManager
-import com.falalingua.app.data.translation.GoogleLanguageLibraryManager
-import com.falalingua.app.data.translation.TranslationDirection
+import com.falalingua.app.data.translation.ActiveGoogleCurriculumEngine
 import com.falalingua.app.domain.model.MiniStoriesData
 import com.falalingua.app.domain.model.MiniStory
 import com.falalingua.app.domain.model.TargetLanguage
@@ -33,7 +32,7 @@ data class StoriesUiState(
 class StoriesViewModel @Inject constructor(
     private val sessionManager: LanguageSessionManager,
     private val ttsManager: MultiLanguageTtsManager,
-    private val googleLanguageLibrary: GoogleLanguageLibraryManager
+    private val activeGoogleEngine: ActiveGoogleCurriculumEngine
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(StoriesUiState())
@@ -83,10 +82,10 @@ class StoriesViewModel @Inject constructor(
     }
 
     fun onWordTapped(rawWord: String) {
-        val cleanWord = rawWord.replace(Regex("[^\\p{L}'-]"), "").trim()
+        val cleanWord = rawWord.replace(Regex("[^\p{L}'-]"), "").trim()
         if (cleanWord.isBlank()) return
 
-        ttsManager.speakWithRate(cleanWord, 0.85f)
+        ttsManager.speakWithRate(cleanWord, 0.80f)
         _uiState.update {
             it.copy(
                 tappedWord = cleanWord,
@@ -96,17 +95,14 @@ class StoriesViewModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            val result = googleLanguageLibrary.translate(
-                text = cleanWord,
-                language = _uiState.value.activeLanguage,
-                direction = TranslationDirection.TARGET_TO_GREEK
+            val translationAndSavedMsg = activeGoogleEngine.lookupAndSaveWordToSrs(
+                rawWord = cleanWord,
+                language = _uiState.value.activeLanguage
             )
             _uiState.update { state ->
                 state.copy(
                     isTranslatingWord = false,
-                    tappedWordTranslation = result.getOrElse {
-                        "Κατέβασε το offline πακέτο Google στην καρτέλα «Google» για άμεση μετάφραση λέξης."
-                    }
+                    tappedWordTranslation = "$translationAndSavedMsg (Αποθηκεύτηκε αυτόματα στο Spoken SRS!)"
                 )
             }
         }

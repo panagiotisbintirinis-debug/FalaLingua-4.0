@@ -51,6 +51,7 @@ class MultiLanguageTtsManager @Inject constructor(
     val selectedVoiceId: StateFlow<String?> = _selectedVoiceId.asStateFlow()
 
     init {
+        // Use system default TextToSpeech initialization (v5.0 behavior confirmed working on device)
         tts = TextToSpeech(context) { status ->
             if (status == TextToSpeech.SUCCESS) {
                 setupProgressListener()
@@ -133,7 +134,7 @@ class MultiLanguageTtsManager @Inject constructor(
     }
 
     fun speak(text: String, slow: Boolean = false) {
-        speakWithRate(text, if (slow) 0.65f else 0.98f)
+        speakWithRate(text, if (slow) 0.72f else 0.98f)
     }
 
     fun speakWithRate(text: String, speechRate: Float) {

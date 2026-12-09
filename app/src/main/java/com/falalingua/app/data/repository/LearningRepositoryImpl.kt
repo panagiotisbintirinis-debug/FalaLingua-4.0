@@ -99,14 +99,19 @@ class LearningRepositoryImpl @Inject constructor(
             PhraseEntity(
                 id = 0,
                 languageCode = language.code,
+                unitNumber = 1,
                 categoryName = LessonCategory.CUSTOM.name,
                 levelCode = CefrLevel.A2.code,
                 targetText = targetText.trim(),
-                phoneticGuide = phoneticGuide.trim().ifBlank { "Άκουσε την προφορά (${language.bcp47Tag}) με Google TTS" },
+                phoneticGuide = phoneticGuide.trim().ifBlank { "Άκουσε την προφορά (${language.bcp47Tag})" },
                 greekTranslation = greekTranslation.trim(),
-                culturalNote = note.trim().ifBlank { "Αποθηκεύτηκε από τη Βιβλιοθήκη Γλώσσας της Google (ML Kit)." },
+                culturalNote = note.trim().ifBlank { "Αποθηκεύτηκε αυτόματα στο Word-Bank (Google ML Kit)." },
                 isFavorite = true,
-                isCustomUserPhrase = true
+                isCustomUserPhrase = true,
+                attemptsCount = 1,
+                bestScore = 50,
+                srsIntervalDays = 1,
+                nextReviewEpochMs = System.currentTimeMillis()
             )
         )
     }

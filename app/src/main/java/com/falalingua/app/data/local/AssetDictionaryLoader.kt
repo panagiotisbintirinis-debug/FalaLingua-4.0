@@ -29,12 +29,15 @@ class AssetDictionaryLoader @Inject constructor(
                 DictionaryEntry(
                     id = o.getInt("id"),
                     language = TargetLanguage.fromCode(o.getString("lang")),
+                    unit = o.optInt("unit", 1),
                     category = DictionaryCategory.entries.find { it.name == o.getString("cat") }
                         ?: DictionaryCategory.BASICS,
                     word = o.getString("word"),
                     article = o.optString("art", ""),
                     partOfSpeech = o.optString("pos", ""),
                     phoneticGuide = o.getString("phon"),
+                    phoneticXray = o.optString("xray", ""),
+                    cognitiveBridge = o.optString("bridge", ""),
                     greekTranslation = o.getString("el"),
                     exampleSentence = o.optString("ex", "")
                 )
@@ -46,4 +49,7 @@ class AssetDictionaryLoader @Inject constructor(
 
     fun entriesFor(language: TargetLanguage): List<DictionaryEntry> =
         loadAll().filter { it.language == language }
+
+    fun entriesForUnit(language: TargetLanguage, unitNumber: Int): List<DictionaryEntry> =
+        entriesFor(language).filter { it.unit == unitNumber }
 }

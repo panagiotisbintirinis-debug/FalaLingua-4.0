@@ -23,10 +23,13 @@ class AssetPhraseLoader @Inject constructor(
                 PhraseEntity(
                     id = obj.getInt("id"),
                     languageCode = obj.getString("lang"),
+                    unitNumber = obj.optInt("unit", 1),
                     categoryName = obj.getString("category"),
                     levelCode = obj.getString("level"),
                     targetText = obj.getString("target"),
                     phoneticGuide = obj.getString("phon"),
+                    phoneticXray = obj.optString("xray", ""),
+                    cognitiveBridge = obj.optString("bridge", ""),
                     greekTranslation = obj.getString("el"),
                     culturalNote = obj.getString("note")
                 )

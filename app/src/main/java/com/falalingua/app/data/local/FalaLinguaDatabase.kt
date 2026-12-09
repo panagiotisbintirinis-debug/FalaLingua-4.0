@@ -5,7 +5,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [PhraseEntity::class],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class FalaLinguaDatabase : RoomDatabase() {

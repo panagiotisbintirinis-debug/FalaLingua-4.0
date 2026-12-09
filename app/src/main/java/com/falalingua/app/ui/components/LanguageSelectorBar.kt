@@ -66,7 +66,7 @@ fun LanguageSelectorBar(
                 color = MaterialTheme.colorScheme.tertiary
             ) {
                 Text(
-                    text = "v6.1",
+                    text = "v7.0",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color.White,
@@ -79,7 +79,6 @@ fun LanguageSelectorBar(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Flame Streak Pill (matching Mockup top-right)
             Surface(
                 shape = RoundedCornerShape(50),
                 color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.75f)

@@ -24,10 +24,53 @@ class LanguageSessionManager @Inject constructor(
     private val _dailyStreak = MutableStateFlow(computeAndUpdateStreak())
     val dailyStreak: StateFlow<Int> = _dailyStreak.asStateFlow()
 
+    private val _unlockedUnitPt = MutableStateFlow(prefs.getInt(KEY_UNLOCKED_PT, 1).coerceIn(1, 12))
+    val unlockedUnitPt: StateFlow<Int> = _unlockedUnitPt.asStateFlow()
+
+    private val _unlockedUnitFr = MutableStateFlow(prefs.getInt(KEY_UNLOCKED_FR, 1).coerceIn(1, 6))
+    val unlockedUnitFr: StateFlow<Int> = _unlockedUnitFr.asStateFlow()
+
     fun selectLanguage(language: TargetLanguage) {
         if (_selectedLanguage.value == language) return
         prefs.edit().putString(KEY_LANGUAGE, language.code).apply()
         _selectedLanguage.value = language
+    }
+
+    fun maxUnlockedUnit(language: TargetLanguage): Int = when (language) {
+        TargetLanguage.PORTUGUESE_PT -> _unlockedUnitPt.value
+        TargetLanguage.FRENCH_FR -> _unlockedUnitFr.value
+    }
+
+    fun completeUnit(language: TargetLanguage, completedUnitNumber: Int) {
+        when (language) {
+            TargetLanguage.PORTUGUESE_PT -> {
+                val next = (completedUnitNumber + 1).coerceIn(_unlockedUnitPt.value, 12)
+                if (next > _unlockedUnitPt.value) {
+                    prefs.edit().putInt(KEY_UNLOCKED_PT, next).apply()
+                    _unlockedUnitPt.value = next
+                }
+            }
+            TargetLanguage.FRENCH_FR -> {
+                val next = (completedUnitNumber + 1).coerceIn(_unlockedUnitFr.value, 6)
+                if (next > _unlockedUnitFr.value) {
+                    prefs.edit().putInt(KEY_UNLOCKED_FR, next).apply()
+                    _unlockedUnitFr.value = next
+                }
+            }
+        }
+    }
+
+    fun unlockAllUnits(language: TargetLanguage) {
+        when (language) {
+            TargetLanguage.PORTUGUESE_PT -> {
+                prefs.edit().putInt(KEY_UNLOCKED_PT, 12).apply()
+                _unlockedUnitPt.value = 12
+            }
+            TargetLanguage.FRENCH_FR -> {
+                prefs.edit().putInt(KEY_UNLOCKED_FR, 6).apply()
+                _unlockedUnitFr.value = 6
+            }
+        }
     }
 
     private fun computeAndUpdateStreak(): Int {
@@ -53,5 +96,7 @@ class LanguageSessionManager @Inject constructor(
         private const val KEY_LANGUAGE = "selected_target_language"
         private const val KEY_STREAK = "daily_streak_count"
         private const val KEY_LAST_ACTIVE_DAY = "last_active_epoch_day"
+        private const val KEY_UNLOCKED_PT = "unlocked_unit_pt"
+        private const val KEY_UNLOCKED_FR = "unlocked_unit_fr"
     }
 }

@@ -3,10 +3,13 @@ package com.falalingua.app.domain.model
 data class LessonPhrase(
     val id: Int,
     val language: TargetLanguage,
+    val unit: Int = 1,
     val category: LessonCategory,
     val level: CefrLevel,
     val targetText: String,
     val phoneticGuide: String,
+    val phoneticXray: String = "",
+    val cognitiveBridge: String = "",
     val greekTranslation: String,
     val culturalNote: String,
     val bestScore: Int = 0,
@@ -18,6 +21,9 @@ data class LessonPhrase(
 ) {
     fun isDueForReview(nowMs: Long): Boolean =
         attemptsCount > 0 && nextReviewEpochMs <= nowMs && bestScore < 95
+
+    fun isWeakPronunciation(): Boolean =
+        attemptsCount > 0 && bestScore < 80
 }
 
 enum class CefrLevel(val code: String) {
@@ -36,5 +42,5 @@ enum class LessonCategory(val displayTitle: String) {
     TRAVEL("Μετακινήσεις"),
     DAILY_LIFE("Καθημερινότητα"),
     HEALTH_SHOPPING("Αγορές & Υγεία"),
-    WORK_SOCIAL("Εργασία & Κοινωνικά")
+    WORK_SOCIAL("Πανεπιστήμιο & Κοινωνικά")
 }

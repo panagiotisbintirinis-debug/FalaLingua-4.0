@@ -14,8 +14,8 @@ android {
         applicationId = "com.falalingua.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "6.1.0"
+        versionCode = 8
+        versionName = "7.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -67,7 +67,7 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
-    // Google ML Kit On-Device Language Library (Greek <-> Portuguese & Greek <-> French)
+    // Google ML Kit On-Device Language Library (Active Curriculum Engine)
     implementation(libs.mlkit.translate)
 
     implementation(libs.kotlinx.coroutines.android)
