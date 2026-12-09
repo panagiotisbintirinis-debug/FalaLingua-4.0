@@ -70,6 +70,7 @@ class MultiLanguageSpeechRecognizer @Inject constructor(
                     else -> "Σφάλμα μικροφώνου ($error). Προσπάθησε ξανά ή γράψε την απάντηση."
                 }
                 _state.value = SpeechRecognitionState.Error(errorMessage)
+                destroyRecognizer()
             }
 
             override fun onResults(results: Bundle?) {
@@ -78,6 +79,7 @@ class MultiLanguageSpeechRecognizer @Inject constructor(
                     ?.toList()
                     .orEmpty()
                 _state.value = SpeechRecognitionState.Success(matches)
+                destroyRecognizer()
             }
 
             override fun onPartialResults(partialResults: Bundle?) {
@@ -108,16 +110,19 @@ class MultiLanguageSpeechRecognizer @Inject constructor(
     }
 
     fun stopListening() {
-        speechRecognizer?.stopListening()
+        runCatching { speechRecognizer?.stopListening() }
     }
 
     fun resetState() {
+        destroyRecognizer()
         _state.value = SpeechRecognitionState.Idle
     }
 
     fun destroyRecognizer() {
-        speechRecognizer?.cancel()
-        speechRecognizer?.destroy()
+        runCatching {
+            speechRecognizer?.cancel()
+            speechRecognizer?.destroy()
+        }
         speechRecognizer = null
     }
 }

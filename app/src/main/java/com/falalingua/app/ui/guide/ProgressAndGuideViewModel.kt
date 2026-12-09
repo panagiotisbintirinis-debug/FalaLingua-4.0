@@ -24,6 +24,8 @@ data class ProgressAndGuideUiState(
     val masteredCount: Int = 0,
     val dueForReviewCount: Int = 0,
     val averageBestScore: Int = 0,
+    val isTtsReady: Boolean = false,
+    val isVoiceMissing: Boolean = false,
     val availableVoices: List<VoiceOption> = emptyList(),
     val selectedVoiceId: String? = null,
     val phoneticRules: List<PhoneticRule> = emptyList()
@@ -45,8 +47,9 @@ class ProgressAndGuideViewModel @Inject constructor(
         sessionManager.selectedLanguage,
         phrasesForActiveLanguage,
         ttsManager.availableVoices,
-        ttsManager.selectedVoiceId
-    ) { lang, phrases, voices, selectedVoice ->
+        ttsManager.selectedVoiceId,
+        combine(ttsManager.isReady, ttsManager.isActiveVoiceMissing) { r, m -> r to m }
+    ) { lang, phrases, voices, selectedVoice, ttsFlags ->
         val now = System.currentTimeMillis()
         val practiced = phrases.filter { it.attemptsCount > 0 }
         val avg = if (practiced.isNotEmpty()) {
@@ -60,6 +63,8 @@ class ProgressAndGuideViewModel @Inject constructor(
             masteredCount = phrases.count { it.bestScore >= 80 },
             dueForReviewCount = phrases.count { it.isDueForReview(now) },
             averageBestScore = avg,
+            isTtsReady = ttsFlags.first,
+            isVoiceMissing = ttsFlags.second,
             availableVoices = voices,
             selectedVoiceId = selectedVoice,
             phoneticRules = MultiLanguagePhoneticsData.rulesFor(lang)
@@ -73,6 +78,14 @@ class ProgressAndGuideViewModel @Inject constructor(
     fun selectVoice(voiceId: String) {
         ttsManager.selectVoice(voiceId)
         ttsManager.speak(uiState.value.activeLanguage.sampleVoiceSentence, slow = false)
+    }
+
+    fun testVoiceLoud() {
+        ttsManager.speak(uiState.value.activeLanguage.sampleVoiceSentence, slow = false)
+    }
+
+    fun openSystemTtsSettings() {
+        ttsManager.openTtsInstallSettings()
     }
 
     fun speakExample(text: String, slow: Boolean) {

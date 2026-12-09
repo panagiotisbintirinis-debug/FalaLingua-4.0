@@ -15,7 +15,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SlowMotionVideo
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -44,6 +46,8 @@ fun ProgressAndGuideRoute(
     ProgressAndGuideScreen(
         state = state,
         onSelectVoice = viewModel::selectVoice,
+        onTestVoice = viewModel::testVoiceLoud,
+        onOpenTtsSettings = viewModel::openSystemTtsSettings,
         onSpeakNormal = { viewModel.speakExample(it, slow = false) },
         onSpeakSlow = { viewModel.speakExample(it, slow = true) }
     )
@@ -53,6 +57,8 @@ fun ProgressAndGuideRoute(
 fun ProgressAndGuideScreen(
     state: ProgressAndGuideUiState,
     onSelectVoice: (String) -> Unit,
+    onTestVoice: () -> Unit,
+    onOpenTtsSettings: () -> Unit,
     onSpeakNormal: (String) -> Unit,
     onSpeakSlow: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -85,21 +91,68 @@ fun ProgressAndGuideScreen(
             }
         }
 
-        if (state.availableVoices.isNotEmpty()) {
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                     Text(
-                        text = "Επιλογή Φωνής Google (${state.activeLanguage.bcp47Tag})",
+                        text = "Ρυθμίσεις Φωνής & Ήχου (${state.activeLanguage.bcp47Tag})",
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.secondary
                     )
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(state.availableVoices, key = { it.id }) { voice ->
-                            FilterChip(
-                                selected = voice.id == state.selectedVoiceId,
-                                onClick = { onSelectVoice(voice.id) },
-                                label = { Text(voice.displayName) }
-                            )
+                    Text(
+                        text = if (state.isVoiceMissing) {
+                            "Λείπει πακέτο φωνής ${state.activeLanguage.greekDisplayName} στη συσκευή — πάτησε «Ρυθμίσεις TTS» για λήψη ή διάλεξε άλλη φωνή."
+                        } else {
+                            "Η ένταση πολυμέσων (Media) είναι ρυθμισμένη στο ηχείο."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = onTestVoice,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null)
+                            Spacer(Modifier.width(6.dp))
+                            Text("Δοκιμή Φωνής")
+                        }
+                        OutlinedButton(
+                            onClick = onOpenTtsSettings,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Rounded.Settings, contentDescription = null)
+                            Spacer(Modifier.width(6.dp))
+                            Text("Ρυθμίσεις TTS")
+                        }
+                    }
+
+                    if (state.availableVoices.isNotEmpty()) {
+                        Text(
+                            text = "Διαθέσιμες Φωνές Συσκευής:",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(state.availableVoices, key = { it.id }) { voice ->
+                                FilterChip(
+                                    selected = voice.id == state.selectedVoiceId,
+                                    onClick = { onSelectVoice(voice.id) },
+                                    label = { Text(voice.displayName) }
+                                )
+                            }
                         }
                     }
                 }

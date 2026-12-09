@@ -10,8 +10,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,9 +33,9 @@ import com.falalingua.app.domain.model.TargetLanguage
 fun LanguageSelectorBar(
     selectedLanguage: TargetLanguage,
     dailyStreak: Int,
-    isGuideOpen: Boolean,
+    isSettingsOpen: Boolean,
     onSelectLanguage: (TargetLanguage) -> Unit,
-    onToggleGuide: () -> Unit,
+    onToggleSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -66,7 +66,7 @@ fun LanguageSelectorBar(
                 color = MaterialTheme.colorScheme.tertiary
             ) {
                 Text(
-                    text = "v7.0",
+                    text = "v7.1",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color.White,
@@ -118,13 +118,13 @@ fun LanguageSelectorBar(
             }
 
             IconButton(
-                onClick = onToggleGuide,
+                onClick = onToggleSettings,
                 modifier = Modifier.size(36.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Insights,
-                    contentDescription = "Πρόοδος & Οδηγός",
-                    tint = if (isGuideOpen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    imageVector = Icons.Rounded.Settings,
+                    contentDescription = "Ρυθμίσεις, Φωνή & Πρόοδος",
+                    tint = if (isSettingsOpen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

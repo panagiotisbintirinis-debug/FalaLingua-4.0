@@ -55,7 +55,7 @@ fun MainAppScaffold(
 ) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var immersionSubTab by rememberSaveable { mutableIntStateOf(0) } // 0 = Ιστορίες, 1 = Διάλογοι
-    var showGuideOverlay by rememberSaveable { mutableStateOf(false) }
+    var showSettingsAndGuide by rememberSaveable { mutableStateOf(false) }
 
     val activeLanguage by shellViewModel.selectedLanguage.collectAsStateWithLifecycle()
     val dailyStreak by shellViewModel.dailyStreak.collectAsStateWithLifecycle()
@@ -64,20 +64,20 @@ fun MainAppScaffold(
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(
-                    selected = !showGuideOverlay && selectedTab == 0,
-                    onClick = { showGuideOverlay = false; selectedTab = 0 },
+                    selected = !showSettingsAndGuide && selectedTab == 0,
+                    onClick = { showSettingsAndGuide = false; selectedTab = 0 },
                     icon = { Icon(Icons.Rounded.School, contentDescription = "Μονοπάτι") },
                     label = { Text("Μονοπάτι") }
                 )
                 NavigationBarItem(
-                    selected = !showGuideOverlay && selectedTab == 1,
-                    onClick = { showGuideOverlay = false; selectedTab = 1 },
+                    selected = !showSettingsAndGuide && selectedTab == 1,
+                    onClick = { showSettingsAndGuide = false; selectedTab = 1 },
                     icon = { Icon(Icons.Rounded.MenuBook, contentDescription = "Επανάληψη & Λεξικό") },
                     label = { Text("Επανάληψη & Word-Bank") }
                 )
                 NavigationBarItem(
-                    selected = !showGuideOverlay && selectedTab == 2,
-                    onClick = { showGuideOverlay = false; selectedTab = 2 },
+                    selected = !showSettingsAndGuide && selectedTab == 2,
+                    onClick = { showSettingsAndGuide = false; selectedTab = 2 },
                     icon = { Icon(Icons.Rounded.AutoStories, contentDescription = "Ιστορίες & Διάλογοι") },
                     label = { Text("Ιστορίες & Διάλογοι") }
                 )
@@ -92,12 +92,12 @@ fun MainAppScaffold(
             LanguageSelectorBar(
                 selectedLanguage = activeLanguage,
                 dailyStreak = dailyStreak,
-                isGuideOpen = showGuideOverlay,
+                isSettingsOpen = showSettingsAndGuide,
                 onSelectLanguage = shellViewModel::selectLanguage,
-                onToggleGuide = { showGuideOverlay = !showGuideOverlay }
+                onToggleSettings = { showSettingsAndGuide = !showSettingsAndGuide }
             )
 
-            if (showGuideOverlay) {
+            if (showSettingsAndGuide) {
                 ProgressAndGuideRoute()
             } else {
                 when (selectedTab) {
