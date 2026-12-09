@@ -82,7 +82,7 @@ class StoriesViewModel @Inject constructor(
     }
 
     fun onWordTapped(rawWord: String) {
-        val cleanWord = rawWord.replace(Regex("[^\p{L}'-]"), "").trim()
+        val cleanWord = rawWord.replace(Regex("[^\\p{L}'-]"), "").trim()
         if (cleanWord.isBlank()) return
 
         ttsManager.speakWithRate(cleanWord, 0.80f)

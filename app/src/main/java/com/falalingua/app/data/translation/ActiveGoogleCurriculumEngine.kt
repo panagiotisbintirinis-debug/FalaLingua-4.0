@@ -148,8 +148,8 @@ class ActiveGoogleCurriculumEngine @Inject constructor(
 
     private fun tokenizeGreek(text: String): Set<String> =
         text.lowercase()
-            .replace(Regex("[^\p{L}\s]"), " ")
-            .split(Regex("\s+"))
+            .replace(Regex("[^\\p{L}\\s]"), " ")
+            .split(Regex("\\s+"))
             .filter { it.length >= 3 }
             .toSet()
 }
