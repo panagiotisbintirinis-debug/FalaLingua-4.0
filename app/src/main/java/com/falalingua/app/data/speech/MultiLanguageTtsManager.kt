@@ -2,7 +2,6 @@ package com.falalingua.app.data.speech
 
 import android.content.Context
 import android.content.Intent
-import android.media.AudioAttributes
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
@@ -52,7 +51,15 @@ class MultiLanguageTtsManager @Inject constructor(
     val selectedVoiceId: StateFlow<String?> = _selectedVoiceId.asStateFlow()
 
     init {
-        initTtsEngine(preferredEngine = "com.google.android.tts")
+        tts = TextToSpeech(context) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+                setupProgressListener()
+                applyLanguage(sessionManager.selectedLanguage.value)
+                _isReady.value = true
+            } else {
+                _isReady.value = false
+            }
+        }
 
         scope.launch {
             sessionManager.selectedLanguage.collect { language ->
@@ -61,35 +68,6 @@ class MultiLanguageTtsManager @Inject constructor(
                 }
             }
         }
-    }
-
-    private fun initTtsEngine(preferredEngine: String?) {
-        val listener = TextToSpeech.OnInitListener { status ->
-            if (status == TextToSpeech.SUCCESS) {
-                configureAudioAttributes()
-                setupProgressListener()
-                applyLanguage(sessionManager.selectedLanguage.value)
-                _isReady.value = true
-            } else if (preferredEngine != null) {
-                // Fallback to system default engine if Google TTS package is unavailable
-                initTtsEngine(preferredEngine = null)
-            } else {
-                _isReady.value = false
-            }
-        }
-        tts = if (preferredEngine != null) {
-            TextToSpeech(context, listener, preferredEngine)
-        } else {
-            TextToSpeech(context, listener)
-        }
-    }
-
-    private fun configureAudioAttributes() {
-        val attrs = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_MEDIA)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-            .build()
-        tts?.setAudioAttributes(attrs)
     }
 
     private fun setupProgressListener() {
