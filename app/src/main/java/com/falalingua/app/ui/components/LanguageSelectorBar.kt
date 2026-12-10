@@ -66,7 +66,7 @@ fun LanguageSelectorBar(
                 color = MaterialTheme.colorScheme.tertiary
             ) {
                 Text(
-                    text = "v7.1",
+                    text = "v7.5",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color.White,

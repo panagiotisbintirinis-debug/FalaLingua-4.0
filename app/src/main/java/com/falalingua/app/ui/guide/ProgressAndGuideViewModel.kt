@@ -26,6 +26,7 @@ data class ProgressAndGuideUiState(
     val averageBestScore: Int = 0,
     val isTtsReady: Boolean = false,
     val isVoiceMissing: Boolean = false,
+    val autoBoostVolume: Boolean = true,
     val availableVoices: List<VoiceOption> = emptyList(),
     val selectedVoiceId: String? = null,
     val phoneticRules: List<PhoneticRule> = emptyList()
@@ -48,8 +49,10 @@ class ProgressAndGuideViewModel @Inject constructor(
         phrasesForActiveLanguage,
         ttsManager.availableVoices,
         ttsManager.selectedVoiceId,
-        combine(ttsManager.isReady, ttsManager.isActiveVoiceMissing) { r, m -> r to m }
-    ) { lang, phrases, voices, selectedVoice, ttsFlags ->
+        combine(ttsManager.isReady, ttsManager.isActiveVoiceMissing, ttsManager.autoBoostVolume) { r, m, b ->
+            Triple(r, m, b)
+        }
+    ) { lang, phrases, voices, selectedVoice, ttsTriple ->
         val now = System.currentTimeMillis()
         val practiced = phrases.filter { it.attemptsCount > 0 }
         val avg = if (practiced.isNotEmpty()) {
@@ -63,8 +66,9 @@ class ProgressAndGuideViewModel @Inject constructor(
             masteredCount = phrases.count { it.bestScore >= 80 },
             dueForReviewCount = phrases.count { it.isDueForReview(now) },
             averageBestScore = avg,
-            isTtsReady = ttsFlags.first,
-            isVoiceMissing = ttsFlags.second,
+            isTtsReady = ttsTriple.first,
+            isVoiceMissing = ttsTriple.second,
+            autoBoostVolume = ttsTriple.third,
             availableVoices = voices,
             selectedVoiceId = selectedVoice,
             phoneticRules = MultiLanguagePhoneticsData.rulesFor(lang)
@@ -81,7 +85,12 @@ class ProgressAndGuideViewModel @Inject constructor(
     }
 
     fun testVoiceLoud() {
+        ttsManager.boostVolumeToMaxNow()
         ttsManager.speak(uiState.value.activeLanguage.sampleVoiceSentence, slow = false)
+    }
+
+    fun toggleAutoBoostVolume(enabled: Boolean) {
+        ttsManager.setAutoBoostVolume(enabled)
     }
 
     fun openSystemTtsSettings() {

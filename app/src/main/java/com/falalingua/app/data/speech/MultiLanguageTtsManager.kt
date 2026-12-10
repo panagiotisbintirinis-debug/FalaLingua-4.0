@@ -2,11 +2,7 @@ package com.falalingua.app.data.speech
 
 import android.content.Context
 import android.content.Intent
-import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioManager
-import android.os.Build
-import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
@@ -40,7 +36,6 @@ class MultiLanguageTtsManager @Inject constructor(
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
     private var tts: TextToSpeech? = null
     private var currentVoicesMap: Map<String, Voice> = emptyMap()
-    private var focusRequest: AudioFocusRequest? = null
 
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
@@ -57,8 +52,10 @@ class MultiLanguageTtsManager @Inject constructor(
     private val _selectedVoiceId = MutableStateFlow<String?>(null)
     val selectedVoiceId: StateFlow<String?> = _selectedVoiceId.asStateFlow()
 
+    private val _autoBoostVolume = MutableStateFlow(true)
+    val autoBoostVolume: StateFlow<Boolean> = _autoBoostVolume.asStateFlow()
+
     init {
-        // Exact v5.0 system TextToSpeech initialization confirmed working on device
         tts = TextToSpeech(context) { status ->
             if (status == TextToSpeech.SUCCESS) {
                 setupProgressListener()
@@ -86,52 +83,39 @@ class MultiLanguageTtsManager @Inject constructor(
 
             override fun onDone(utteranceId: String?) {
                 _isSpeaking.value = false
-                releaseSpeakerFocus()
             }
 
             @Deprecated("Deprecated in Java")
             override fun onError(utteranceId: String?) {
                 _isSpeaking.value = false
-                releaseSpeakerFocus()
             }
         })
     }
 
-    private fun requestSpeakerFocus() {
-        val am = audioManager ?: return
-        runCatching {
-            am.mode = AudioManager.MODE_NORMAL
-            am.isSpeakerphoneOn = true
-            val maxVol = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-            val currentVol = am.getStreamVolume(AudioManager.STREAM_MUSIC)
-            if (currentVol < (maxVol * 0.75f).toInt()) {
-                am.setStreamVolume(AudioManager.STREAM_MUSIC, maxVol, 0)
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                val attrs = AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build()
-                val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-                    .setAudioAttributes(attrs)
-                    .build()
-                focusRequest = req
-                am.requestAudioFocus(req)
-            } else {
-                @Suppress("DEPRECATION")
-                am.requestAudioFocus(null, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            }
+    fun setAutoBoostVolume(enabled: Boolean) {
+        _autoBoostVolume.value = enabled
+        if (enabled) {
+            ensureMediaVolume(forceMax = false)
         }
     }
 
-    private fun releaseSpeakerFocus() {
+    fun boostVolumeToMaxNow() {
         val am = audioManager ?: return
         runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                focusRequest?.let { am.abandonAudioFocusRequest(it) }
-            } else {
-                @Suppress("DEPRECATION")
-                am.abandonAudioFocus(null)
+            val maxVol = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+            am.setStreamVolume(AudioManager.STREAM_MUSIC, maxVol, AudioManager.FLAG_SHOW_UI)
+        }
+    }
+
+    private fun ensureMediaVolume(forceMax: Boolean = false) {
+        if (!_autoBoostVolume.value && !forceMax) return
+        val am = audioManager ?: return
+        runCatching {
+            val maxVol = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+            val curVol = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+            val target = if (forceMax) maxVol else (maxVol * 0.90f).toInt().coerceAtLeast(1)
+            if (curVol < target) {
+                am.setStreamVolume(AudioManager.STREAM_MUSIC, target, 0)
             }
         }
     }
@@ -151,14 +135,14 @@ class MultiLanguageTtsManager @Inject constructor(
             engine.language = locale
         }
 
-        val allEngineVoices = runCatching { engine.voices.orEmpty() }.getOrDefault(emptySet())
-        val matchingVoices = allEngineVoices.filter { voice ->
+        val allVoices = runCatching { engine.voices.orEmpty() }.getOrDefault(emptySet())
+        val matchingVoices = allVoices.filter { voice ->
             voice.locale.language.equals(locale.language, ignoreCase = true)
         }.sortedByDescending { voice ->
             voice.locale.country.equals(locale.country, ignoreCase = true)
         }.sortedBy { it.isNetworkConnectionRequired }
 
-        val voicesToShow = if (matchingVoices.isNotEmpty()) matchingVoices else allEngineVoices.toList().take(8)
+        val voicesToShow = if (matchingVoices.isNotEmpty()) matchingVoices else allVoices.toList().take(8)
 
         currentVoicesMap = voicesToShow.associateBy { it.name }
         _availableVoices.value = voicesToShow.mapIndexed { idx, voice ->
@@ -193,20 +177,16 @@ class MultiLanguageTtsManager @Inject constructor(
         val engine = tts ?: return
         if (!_isReady.value) return
 
-        requestSpeakerFocus()
+        ensureMediaVolume(forceMax = false)
         engine.stop()
         engine.setSpeechRate(speechRate.coerceIn(0.55f, 1.35f))
         engine.setPitch(1.0f)
-        val params = Bundle().apply {
-            putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f)
-        }
-        engine.speak(text, TextToSpeech.QUEUE_FLUSH, params, UUID.randomUUID().toString())
+        engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, UUID.randomUUID().toString())
     }
 
     fun stop() {
         tts?.stop()
         _isSpeaking.value = false
-        releaseSpeakerFocus()
     }
 
     fun openTtsInstallSettings() {

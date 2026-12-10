@@ -14,8 +14,8 @@ android {
         applicationId = "com.falalingua.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "7.1.0"
+        versionCode = 10
+        versionName = "7.5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

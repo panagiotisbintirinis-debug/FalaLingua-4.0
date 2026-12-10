@@ -26,6 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,6 +48,7 @@ fun ProgressAndGuideRoute(
         state = state,
         onSelectVoice = viewModel::selectVoice,
         onTestVoice = viewModel::testVoiceLoud,
+        onToggleAutoBoost = viewModel::toggleAutoBoostVolume,
         onOpenTtsSettings = viewModel::openSystemTtsSettings,
         onSpeakNormal = { viewModel.speakExample(it, slow = false) },
         onSpeakSlow = { viewModel.speakExample(it, slow = true) }
@@ -58,6 +60,7 @@ fun ProgressAndGuideScreen(
     state: ProgressAndGuideUiState,
     onSelectVoice: (String) -> Unit,
     onTestVoice: () -> Unit,
+    onToggleAutoBoost: (Boolean) -> Unit,
     onOpenTtsSettings: () -> Unit,
     onSpeakNormal: (String) -> Unit,
     onSpeakSlow: (String) -> Unit,
@@ -107,11 +110,35 @@ fun ProgressAndGuideScreen(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.secondary
                     )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Αυτόματη ενίσχυση έντασης πολυμέσων",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = "Κρατάει δυνατά την ένταση φωνής κατά την εκφώνηση.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = state.autoBoostVolume,
+                            onCheckedChange = onToggleAutoBoost
+                        )
+                    }
+
                     Text(
                         text = if (state.isVoiceMissing) {
                             "Λείπει πακέτο φωνής ${state.activeLanguage.greekDisplayName} στη συσκευή — πάτησε «Ρυθμίσεις TTS» για λήψη ή διάλεξε άλλη φωνή."
                         } else {
-                            "Η ένταση πολυμέσων (Media) είναι ρυθμισμένη στο ηχείο."
+                            "Μηχανή εκφώνησης έτοιμη (${if (state.isTtsReady) "Ενεργή" else "Φόρτωση…"})."
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -127,7 +154,7 @@ fun ProgressAndGuideScreen(
                         ) {
                             Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
-                            Text("Δοκιμή Φωνής")
+                            Text("Δοκιμή & Μέγιστο")
                         }
                         OutlinedButton(
                             onClick = onOpenTtsSettings,
